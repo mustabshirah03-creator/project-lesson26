@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Classes in JS</title>
+</head>
+<body>
+  <script>
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+      introduce() {
+        document.write("Hi, I am " + this.name + " and I am " + this.age + " years old.<br>");
+      }
+      static greet() {
+        document.write("Hello from the Person class!<br>");
+      }
+    }
+
+    class Student extends Person {
+      constructor(name, age, grade) {
+        super(name, age); 
+        this.grade = grade;
+      }
+      showGrade() {
+        document.write(this.name + " is in grade " + this.grade + ".<br>");
+      }
+      static info() {
+        document.write("This is the Student class, which inherits from Person.<br>");
+      }
+    }
+    Person.greet();
+    Student.info();
+
+    let tina = new Student("Tina", 15, 10);
+
+    tina.introduce();
+    tina.showGrade();
+  </script>
+</body>
+</html>
